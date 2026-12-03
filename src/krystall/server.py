@@ -1,58 +1,33 @@
-"""Build entry point: generate every asset, every README, and the contact sheet."""
+"""A local static server for the previews. No dependencies, Ctrl-C to stop."""
 
 from __future__ import annotations
 
-import argparse
-import shutil
-import sys
+import http.server
+import socketserver
 from pathlib import Path
 
-from . import config as config_module
-from .config import Config, Profile
-from .fields import render_plate
-
-DIST = config_module.DIST_DIR
+from .config import ROOT
 
 
-def write(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
-    print(f"  {path.relative_to(config_module.ROOT)}  {len(text) / 1024:.1f} kB")
+def serve(port: int = 8788, directory: Path | None = None) -> int:
+    root = (directory or (ROOT / "dist")).resolve()
 
+    class Handler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(root), **kwargs)
 
-def build_plates(config: Config) -> None:
-    print("plates")
-    for profile in config.profiles:
-        for theme_name in ("light", "dark"):
-            theme = config.themes[theme_name]
-            svg = render_plate(profile, theme, config)
-            suffix = "" if theme_name == "light" else "-dark"
-            write(DIST / "art" / f"plate-{profile.slug}{suffix}.svg", svg)
+        def translate_path(self, path: str) -> str:
+            if path.startswith("/profiles/") and path.endswith("/"):
+                path = path + "index.html"
+            return super().translate_path(path)
 
+        def log_message(self, *args):
+            pass
 
-def contact_sheet(config: Config) -> None:
-    from .preview import render_contact_sheet
-
-    write(DIST / "preview" / "index.html", render_contact_sheet(config))
-
-
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="krystall")
-    parser.add_argument("command", nargs="?", default="build")
-    parser.add_argument("--only", default="all")
-    args = parser.parse_args(argv)
-
-    config = config_module.load()
-
-    if args.command == "serve":
-        from .server import serve
-
-        return serve(port=8788)
-
-    build_plates(config)
-    contact_sheet(config)
+    with socketserver.TCPServer(("127.0.0.1", port), Handler) as httpd:
+        print(f"preview: http://127.0.0.1:{port}/preview/index.html")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass
     return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
