@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/plate-dark.svg?v=3">
-  <img src="assets/plate.svg?v=3" alt="Plate 01: layered contour lines under a single horizon, deep blue on snow." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/plate-dark.svg?v=5">
+  <img src="assets/plate.svg?v=5" alt="Plate 01: layered contour lines under a single horizon, deep blue on snow." width="100%">
 </picture>
 
 # makriq

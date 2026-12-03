@@ -68,13 +68,13 @@ def strata_plate(profile: Profile, theme: Theme, width: float, height: float) ->
     )
 
     def edge(x: float) -> float:
-        return 150 + 8 * math.sin(x / 410) - 18 * (x / width)
+        return 112 + 8 * math.sin(x / 410) - 18 * (x / width)
 
     cut: list[Point] = [(x, edge(x)) for x in range(0, int(width) + 1, 10)]
     doc.group("ground").poly([(0, height), *cut, (width, height)], theme.mass, 1.0)
 
     rng = Rng(profile.seed, 101)
-    reach = height - 144.0
+    reach = height - 106.0
     depths: list[float] = []
     depth = 3.0
     while depth < reach - 1:
@@ -94,8 +94,10 @@ def strata_plate(profile: Profile, theme: Theme, width: float, height: float) ->
         salt="strata",
         depths=depths,
         weight_ratio=5,
-        opacity_top=0.9,
-        opacity_bottom=0.05,
+        opacity_top=0.95,
+        opacity_bottom=0.06,
+        weight=0.9,
+        heavy_weight=1.7,
         lenses=lens_spec,
     )
 
