@@ -107,9 +107,14 @@ docs/       design notes, exploration record, preserved previous artwork
 (`README.md` and `assets/`) and pushes only when something changed. The four
 READMEs are generated, never edited in place, so there is one source of truth.
 
-Avatars are the one manual step: GitHub has no API for them. `dist/avatars/`
-holds the four 512 px PNGs; the previous avatars are preserved in
-`docs/legacy/avatars/`.
+Avatars are the one manual step: GitHub exposes no API for them, for users or
+for organisations. `dist/avatars/` holds the four 512 px PNGs; the previous
+avatars are preserved in `docs/legacy/avatars/`, together with the
+`makriq-org` profile text as it was before this system replaced it.
+
+To apply one: **Settings → Public profile → Profile picture → Upload**, or for an
+organisation **Settings → Profile → Upload new picture**, and choose the file
+from `dist/avatars/<account>.png`.
 
 ## Licence
 
