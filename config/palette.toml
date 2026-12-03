@@ -1,0 +1,42 @@
+# krystall — colour system
+#
+# One ramp, nine steps, from polar night to snow. Every plate, mark and avatar
+# is drawn from these nine values plus one accent per profile. Change the ramp
+# here and the whole identity follows: nothing else in the repository hardcodes
+# a colour.
+#
+# mass and mass_ink describe a plate's solid ground and what is drawn on it.
+# They deliberately do not flip between themes: the mass stays blue and the
+# engraving on it stays snow, while field, ink and line mirror. That keeps the
+# plates legible in both GitHub appearances without a second drawing.
+
+[ramp]
+night     = "#0A1622"   # polar night
+abyss     = "#12293B"
+fjord     = "#1B4157"
+steel     = "#2E6279"
+glacier   = "#5B8CA4"
+frost     = "#9FBCC9"
+mist      = "#CDDEE4"
+snow      = "#EEF5F7"
+paper     = "#F9FBFC"
+
+[light]
+field    = "paper"
+ink      = "abyss"
+line     = "fjord"
+mid      = "steel"
+soft     = "frost"
+pale     = "mist"
+mass     = "fjord"
+mass_ink = "snow"
+
+[dark]
+field    = "night"
+ink      = "snow"
+line     = "frost"
+mid      = "glacier"
+soft     = "fjord"
+pale     = "abyss"
+mass     = "steel"
+mass_ink = "snow"

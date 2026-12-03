@@ -1,0 +1,60 @@
+# krystall — profile parameters
+#
+# Four accounts, one system. Each profile differs by its field algorithm, its
+# composition, its accent within the blue family and its seed; nothing differs
+# by accident. `seed` feeds the deterministic generator, so the same seed and
+# the same palette always produce the same artwork.
+
+[meta]
+version = "1.0"
+season = "winter"
+plate_width = 1200
+plate_height = 320
+
+# --- makriq ---------------------------------------------------------------
+[profiles.makriq]
+order = 1
+title = "makriq"
+role = "personal"
+repo = "makriq/makriq"
+accent = "#5D8FA6"
+plate = "contour"
+mark = "needle"
+seed = "makriq"
+subtitle = "personal"
+
+# --- makriq-org -----------------------------------------------------------
+[profiles.makriq-org]
+order = 2
+title = "makriq-org"
+role = "engineering"
+repo = "makriq-org/.github"
+accent = "#46708C"
+plate = "cells"
+mark = "cell"
+seed = "makriq-org"
+subtitle = "software"
+
+# --- makriq-fun -----------------------------------------------------------
+[profiles.makriq-fun]
+order = 3
+title = "makriq-fun"
+role = "experiments"
+repo = "makriq-fun/.github"
+accent = "#6FA8B5"
+plate = "flow"
+mark = "shard"
+seed = "makriq-fun"
+subtitle = "experiments"
+
+# --- makriq-nix -----------------------------------------------------------
+[profiles.makriq-nix]
+order = 4
+title = "makriq-nix"
+role = "nix"
+repo = "makriq-nix/.github"
+accent = "#617FAE"
+plate = "lattice"
+mark = "lattice"
+seed = "makriq-nix"
+subtitle = "nix"

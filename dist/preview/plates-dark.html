@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>krystall - plates, native size</title>
+<style>
+  :root {
+    --ground: #0A1622;
+    --text: #EEF5F7;
+    --muted: #5B8CA4;
+    --rule: #12293B;
+    --field: #0A1622;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font: 400 14px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    padding: 40px 32px 72px;
+  }
+  h1 { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; margin: 0 0 6px; }
+  p.lede { margin: 0 0 24px; color: var(--muted); max-width: 62ch; }
+  h2 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500;
+       margin: 44px 0 14px; border-top: 1px solid var(--rule); padding-top: 10px; }
+  figure { margin: 0 0 26px; }
+  .plate { display: block; width: 100%; max-width: 1200px; }
+  .native { width: 1200px; max-width: none; }
+  .phone { width: 380px; }
+  .row { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+  .caption { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-top: 8px; }
+  .marks { display: flex; gap: 18px; align-items: center; }
+  .marks img.s { width: 32px; height: 32px; }
+  .marks img.m { width: 48px; height: 48px; }
+  .marks img.l { width: 120px; height: 120px; }
+</style>
+</head>
+<body>
+<h1>krystall</h1>
+<p class="lede">Each plate at 1200 x 320, the size it is drawn at.</p>
+<figure><img class="native" src="../art/plate-makriq.svg" alt=""><div class="caption">makriq - plate 01 - contour</div></figure>
+<figure><img class="native" src="../art/plate-makriq-org.svg" alt=""><div class="caption">makriq-org - plate 02 - cells</div></figure>
+<figure><img class="native" src="../art/plate-makriq-fun.svg" alt=""><div class="caption">makriq-fun - plate 03 - flow</div></figure>
+<figure><img class="native" src="../art/plate-makriq-nix.svg" alt=""><div class="caption">makriq-nix - plate 04 - lattice</div></figure>
+</body>
+</html>
