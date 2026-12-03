@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/plate-dark.svg">
-  <img src="assets/plate.svg" alt="Plate 04: a hexagonal crystal cut into facets, reversing as it crosses a dark band." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/plate-dark.svg?v=3">
+  <img src="assets/plate.svg?v=3" alt="Plate 04: a hexagonal crystal cut into facets, reversing as it crosses a dark band." width="100%">
 </picture>
 
 # makriq-nix

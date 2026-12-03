@@ -36,11 +36,16 @@ snowflakes-with-a-smile, no festive anything. What reads as winter here:
 +--------------------------------------------------------------+
 ```
 
-The inversion is the whole trick. A darker panel behind a drawing is a sticker;
-the same drawing *continuing* across a change of ground, and flipping value
-where it crosses, is architecture. It also solves a practical problem: a plate
-built as "a graphic on a white box" breaks on dark themes, while one built from
-a mass and a field does not.
+The rule is that the structure has to cross the mass, not sit next to it. A
+darker panel behind a drawing is a sticker; a drawing that continues through the
+panel — and changes value where it crosses — is architecture. It also solves a
+practical problem: a plate built as "a graphic on a white box" breaks on dark
+themes, while one built from a mass and a field does not.
+
+Where the mass sits differs by plate: a band under a horizon (01), a vertical
+strip at the left edge (02), a two-thirds wedge (03), and — for 04 — the crystal
+itself, which is solid enough to be the mass. One rule, four arrangements. That
+is what stops the set from reading as four copies.
 
 ## The four structures
 
@@ -69,9 +74,11 @@ Cyrus–Beck, so the drawing continues through the mass rather than restarting.
 recursively. Leaves are filled from three flat tints chosen by radius and by
 subdivision parity: `v = 0.62·(r/R) + 0.3·parity + 0.18·hash`. Outlines are
 drawn at every level with decaying weight (`1.5, 0.9, 0.5`), which is what makes
-the recursion read as one solid instead of a texture. A companion construction,
-the hexaflake (`r_child = r/(1+√3)`, middle child dropped), is implemented in
-`structures.py` and was used in an earlier iteration.
+the recursion read as one solid instead of a texture. Two smaller crystals sit on
+the same datum line: one geometry, three scales. A companion construction, the
+hexaflake (`r_child = r/(1+√3)`, middle child dropped), is implemented in
+`structures.py` and was used in an earlier iteration; at 860 px it read as lace,
+so the faceted hexagon replaced it.
 
 ## The marks
 

@@ -68,18 +68,18 @@ def strata_plate(profile: Profile, theme: Theme, width: float, height: float) ->
     )
 
     def edge(x: float) -> float:
-        return 92 + 7 * math.sin(x / 410) - 16 * (x / width)
+        return 150 + 8 * math.sin(x / 410) - 18 * (x / width)
 
     cut: list[Point] = [(x, edge(x)) for x in range(0, int(width) + 1, 10)]
     doc.group("ground").poly([(0, height), *cut, (width, height)], theme.mass, 1.0)
 
     rng = Rng(profile.seed, 101)
-    reach = height - 88.0
+    reach = height - 144.0
     depths: list[float] = []
     depth = 3.0
     while depth < reach - 1:
         depths.append(depth)
-        step = 6.0 + 26 * (depth / reach) ** 2.1
+        step = 14.0 + 44 * (depth / reach) ** 1.8
         depth += step * rng.uniform(0.62, 1.38)
 
     lens_spec = [(742.0, 10.0, 132.0), (1006.0, 7.0, 74.0)]
@@ -93,9 +93,9 @@ def strata_plate(profile: Profile, theme: Theme, width: float, height: float) ->
         seed=profile.seed,
         salt="strata",
         depths=depths,
-        weight_ratio=7,
+        weight_ratio=5,
         opacity_top=0.9,
-        opacity_bottom=0.1,
+        opacity_bottom=0.05,
         lenses=lens_spec,
     )
 
@@ -133,7 +133,7 @@ def cells_plate(profile: Profile, theme: Theme, width: float, height: float) -> 
             "Voronoi by half-plane clipping; one network, two grounds",
         ],
     )
-    band_x = 264.0
+    band_x = 208.0
     top = 88.0
     sites = jittered_lattice(
         profile.seed, 56.0, width, height, top=top - 30, jitter=0.1, growth=0.7, salt=7
@@ -154,7 +154,7 @@ def cells_plate(profile: Profile, theme: Theme, width: float, height: float) -> 
         (-40, height + 40),
     ]
 
-    steps = [(theme.pale, 0.9), (theme.soft, 0.66), (theme.mid, 0.34)]
+    steps = [(theme.pale, 1.0), (theme.soft, 0.8), (theme.mid, 0.45)]
 
     def fill_for(cell):
         cx, cy = centroid(cell)
@@ -183,27 +183,8 @@ def cells_plate(profile: Profile, theme: Theme, width: float, height: float) -> 
         region=left_region,
     )
 
-    target = (width * 0.54, top + (height - top) * 0.58)
-    callout = doc.group("callout")
-    if drawn:
-        best = min(
-            drawn,
-            key=lambda c: math.hypot(centroid(c)[0] - target[0], centroid(c)[1] - target[1]),
-        )
-        cx, cy = centroid(best)
-        callout.poly(best, profile.accent, 0.52)
-        callout.polyline(best, theme.ink, MEDIUM, 0.6, close=True)
-        inset = [((x - cx) * 0.8 + cx, (y - cy) * 0.8 + cy) for x, y in best]
-        callout.polyline(inset, theme.ink, HAIRLINE, 0.32, close=True)
-        anchor_x = max(band_x + 40, min(width - 60, cx))
-        callout.line((anchor_x, cy - 26), (anchor_x, 56), theme.ink, HAIRLINE, 0.3)
-
-    rule = doc.group("margin")
-    y_rule = 56.0
-    rule.line((band_x + 40, y_rule), (width - 44, y_rule), theme.ink, MEDIUM, 0.36)
-    for i in range(15):
-        x = band_x + 40 + i * ((width - 84 - band_x) / 14)
-        rule.line((x, y_rule - (10 if i % 5 == 0 else 5)), (x, y_rule), theme.line, HAIRLINE, 0.5)
+    accent = doc.group("accent")
+    accent.rect(band_x - 3, 0, 3, height, fill=profile.accent)
 
     return doc.render()
 
@@ -246,21 +227,26 @@ def flow_plate(profile: Profile, theme: Theme, width: float, height: float) -> s
     field_group = doc.group("field")
     accent_index = 7
     for index, path in enumerate(paths):
-        opacity = rng.uniform(0.16, 0.46)
+        opacity = rng.uniform(0.22, 0.5)
         if index == accent_index:
-            field_group.polyline(path, profile.accent, 1.5, 0.85)
+            field_group.polyline(path, profile.accent, 1.7, 0.95)
         else:
-            field_group.polyline(path, theme.line, 0.7, opacity)
+            field_group.polyline(path, theme.line, 0.8, opacity)
 
-    mass = [(112.0, height + 30), (226.0, -30), (398.0, -30), (280.0, height + 30)]
+    mass = [
+        (width * 0.36, -40),
+        (width + 40, -40),
+        (width + 40, height + 40),
+        (width * 0.29, height + 40),
+    ]
     doc.group("ground").poly(mass, theme.mass, 1.0)
 
     inverted = doc.group("field-in-mass")
     for index, path in enumerate(paths):
         for run in clip_polyline_to_polygon(path, mass):
-            opacity = rng.uniform(0.26, 0.55)
-            colour = theme.mass_ink if index != accent_index else theme.field
-            inverted.polyline(run, colour, 0.7 if index != accent_index else 1.4, opacity)
+            opacity = rng.uniform(0.34, 0.68)
+            colour = theme.mass_ink if index != accent_index else theme.ramp.snow
+            inverted.polyline(run, colour, 0.9 if index != accent_index else 1.6, opacity)
 
     return doc.render()
 
@@ -288,13 +274,15 @@ def lattice_plate(profile: Profile, theme: Theme, width: float, height: float) -
             "hexagon -> 6 triangles -> 4 -> 4; flat tints by radius and parity",
         ],
     )
-    band = band_polygon(width, 100.0, 232.0)
+    datum = doc.group("datum")
+    datum.line((0, height * 0.5), (width, height * 0.5), theme.line, HAIRLINE, 0.35)
+
     centre = (width * 0.28, height * 0.5)
     radius = 158.0
-    accents = (centre[0], centre[1] - radius * 0.5)
+    accents = (centre[0] + radius * 0.34, centre[1])
 
-    light_tints = [theme.pale, theme.soft, theme.mid]
-    dark_tints = [theme.ramp.fjord, theme.ramp.steel, theme.ramp.glacier]
+    field_tints = [theme.ink, theme.mid, theme.soft]
+    band_tints = [theme.ramp.snow, theme.ramp.frost, theme.ramp.glacier]
 
     def draw(group, tints, outline_colour, clip, weights):
         facet_hexagon(
@@ -313,19 +301,19 @@ def lattice_plate(profile: Profile, theme: Theme, width: float, height: float) -
             seed=profile.seed,
         )
 
-    draw(doc.group("facets"), light_tints, theme.ink, None, (1.5, 0.9, 0.5))
+    draw(doc.group("facets"), field_tints, theme.ink, None, (1.5, 0.9, 0.5))
 
     echoes = doc.group("echoes")
     for cx, cy, r in [
-        (width * 0.635, height * 0.28, 40.0),
-        (width * 0.765, height * 0.7, 24.0),
+        (width * 0.66, height * 0.52, 36.0),
+        (width * 0.82, height * 0.48, 20.0),
     ]:
         facet_hexagon(
             echoes,
             (cx, cy),
             r,
             1,
-            tints=light_tints,
+            tints=field_tints,
             outline=theme.ink,
             accent=profile.accent,
             accent_at=(cx, cy - r * 0.5),
@@ -334,15 +322,6 @@ def lattice_plate(profile: Profile, theme: Theme, width: float, height: float) -
             outline_opacity=0.5,
             seed=profile.seed,
         )
-
-    doc.group("band").poly(band, theme.mass, 1.0)
-
-    inverted = doc.group("facets-in-band")
-    draw(inverted, dark_tints, theme.mass_ink, band, (1.0, 0.6, 0.4))
-
-    doc.group("guides").line(
-        (width * 0.52, 22), (width * 0.52, height - 22), theme.line, HAIRLINE, 0.24
-    )
 
     return doc.render()
 

@@ -43,9 +43,11 @@ omission — it keeps every word selectable, searchable, translatable and legibl
 at any zoom, and it leaves the artwork free to be purely graphic.
 
 **Composition.** Every plate is built from the same three parts: a flat **mass**
-cut by one edge; a **structure** computed by that profile's algorithm, which
-continues across the edge and inverts value where it crosses; and exactly one
-**accent** element. One mass, one system of lines, one accent.
+cut by one edge; a **structure** computed by that profile's algorithm, drawn
+through the mass rather than beside it; and exactly one **accent** element. One
+mass, one system of lines, one accent. Where the mass sits differs by plate — a
+band under a horizon, a strip at the left edge, a two-thirds wedge, or, for the
+crystal, the solid itself.
 
 ## The four profiles
 

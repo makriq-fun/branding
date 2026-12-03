@@ -19,31 +19,32 @@ ALT = {
 }
 
 BANNER = """<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/plate-dark.svg">
-  <img src="assets/plate.svg" alt="{alt}" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/plate-dark.svg?v={revision}">
+  <img src="assets/plate.svg?v={revision}" alt="{alt}" width="100%">
 </picture>
 
 """
 
 
-def build_readme(profile: Profile) -> str:
+def build_readme(profile: Profile, revision: int = 1) -> str:
     template = (TEMPLATE_DIR / f"{profile.slug}.md").read_text()
-    banner = BANNER.format(alt=ALT.get(profile.slug, ""))
+    banner = BANNER.format(alt=ALT.get(profile.slug, ""), revision=revision)
     return banner + template.rstrip() + "\n"
 
 
-def write_profile(profile: Profile, dist: Path) -> None:
+def write_profile(profile: Profile, dist: Path, revision: int = 1) -> None:
     target = dist / "profiles" / profile.slug
     assets = target / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    (target / "README.md").write_text(build_readme(profile))
+    (target / "README.md").write_text(build_readme(profile, revision))
     shutil.copyfile(dist / "art" / f"plate-{profile.slug}.svg", assets / "plate.svg")
     shutil.copyfile(dist / "art" / f"plate-{profile.slug}-dark.svg", assets / "plate-dark.svg")
 
 
 def build_readmes(config: Config, dist: Path) -> None:
     print("readmes")
+    revision = int(config.meta.get("revision", 1))
     for profile in config.profiles:
-        write_profile(profile, dist)
+        write_profile(profile, dist, revision)
         path = dist / "profiles" / profile.slug / "README.md"
         print(f"  {path.relative_to(ROOT)}  {path.stat().st_size / 1024:.1f} kB")

@@ -33,12 +33,17 @@ Consequences of B, plate by plate:
 
 - strata: layer thicknesses seeded per profile, not evenly spaced; lenses that
   lift the layers with depth damping;
-- polygons: jittered sites with growing pitch, three flat tints, one callout;
-- flow: replacing the moiré (which needed a larger pitch than a 320 px plate
-  can give before it becomes visible banding) with curl-noise streamlines, which
-  are legible at any scale;
+- polygons: jittered sites with growing pitch, three flat tints, and the accent
+  reduced to one rule on the edge between the two grounds — a callout box and a
+  graduated scale had read as stray interface chrome at README size;
+- flow: replacing the moiré (which needs a larger pitch than a 320 px plate can
+  give before it becomes visible banding) with curl-noise streamlines, which are
+  legible at any scale; the mass grew to two thirds of the plate, because a thin
+  slab of dark beside faint lines carries no weight;
 - facets: replacing the hexaflake (which read as lace at README size) with a
-  faceted hexagon: same hexagonal family, fewer, larger shapes.
+  faceted hexagon, and dropping the horizontal band the first version crossed:
+  at 860 px the band looked like a stripe painted over the crystal. The crystal
+  became the mass, and one datum line took the band's place.
 
 ![Current plates](exploration/c-plates.png)
 
