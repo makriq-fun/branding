@@ -103,9 +103,11 @@ docs/       design notes, exploration record, preserved previous artwork
 
 ## Publishing
 
-`nix run .#sync` copies `dist/profiles/<slug>/` into the four repositories
-(`README.md` and `assets/`) and pushes only when something changed. The four
-READMEs are generated, never edited in place, so there is one source of truth.
+`nix run .#sync` copies `dist/profiles/<slug>/` into the four repositories and
+pushes only when something changed: `README.md` and `assets/` for the user's
+profile repository, `profile/README.md` and `profile/assets/` inside each
+organisation's `.github` repository, where GitHub looks for it. The four READMEs
+are generated, never edited in place, so there is one source of truth.
 
 Avatars are the one manual step: GitHub exposes no API for them, for users or
 for organisations. `dist/avatars/` holds the four 512 px PNGs; the previous
