@@ -80,7 +80,9 @@
           sync = {
             type = "app";
             program = "${pkgs.writeShellScriptBin "krystall-sync" ''
-              exec ${pkgs.bash}/bin/bash "$PWD/scripts/sync.sh" "$@"
+              export PATH="${pkgs.git}/bin:${pkgs.gh}/bin:$PATH"
+              export PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$PWD/src"
+              exec ${pkgs.python3}/bin/python3 -m krystall sync "$@"
             ''}/bin/krystall-sync";
           };
         }

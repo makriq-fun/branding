@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" preserveAspectRatio="xMidYMid slice">
+<g id="mark">
+<polygon points="32,32 54.95,45.25 32,58.5" fill="#5B8CA4" fill-opacity="1"/>
+<polygon points="32,32 32,58.5 9.05,45.25" fill="#617FAE" fill-opacity="1"/>
+<polygon points="32,32 9.05,45.25 9.05,18.75" fill="#5B8CA4" fill-opacity="1"/>
+<polygon points="32,32 9.05,18.75 32,5.5" fill="#EEF5F7" fill-opacity="1"/>
+<polygon points="32,32 32,5.5 54.95,18.75" fill="#5B8CA4" fill-opacity="1"/>
+<polygon points="32,32 54.95,18.75 54.95,45.25" fill="#EEF5F7" fill-opacity="1"/>
+</g>
+</svg>

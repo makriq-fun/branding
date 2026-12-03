@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>krystall - marks and avatars</title>
+<style>
+  :root {
+    --ground: #FFFFFF;
+    --text: #12293B;
+    --muted: #2E6279;
+    --rule: #CDDEE4;
+    --field: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font: 400 14px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    padding: 40px 32px 72px;
+  }
+  h1 { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; margin: 0 0 6px; }
+  p.lede { margin: 0 0 24px; color: var(--muted); max-width: 62ch; }
+  h2 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 500;
+       margin: 44px 0 14px; border-top: 1px solid var(--rule); padding-top: 10px; }
+  figure { margin: 0 0 26px; }
+  .plate { display: block; width: 100%; max-width: 1200px; }
+  .native { width: 1200px; max-width: none; }
+  .phone { width: 380px; }
+  .row { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
+  .caption { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-top: 8px; }
+  .marks { display: flex; gap: 18px; align-items: center; }
+  .marks { display: flex; gap: 24px; align-items: flex-end; }
+  .avatars { display: flex; gap: 14px; align-items: flex-end; }
+  .avatars img.s { width: 32px; height: 32px; border-radius: 50%; }
+  .avatars img.s:first-child { width: 24px; height: 24px; }
+  .avatars img.m { width: 48px; height: 48px; border-radius: 50%; }
+  .avatars img.l { width: 112px; height: 112px; border-radius: 50%; }
+  .glyphs { display: flex; gap: 14px; align-items: center; }
+  .glyphs img { width: 48px; height: 48px; }
+  .glyphs img.on-dark { background: #0A1622; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>krystall</h1>
+<p class="lede">Avatars are the 512 px PNG GitHub receives, shown at the sizes people see them.</p>
+<figure class="marks"><div class="avatars"><img class="s" src="../avatars/makriq.png" alt=""><img class="s" src="../avatars/makriq.png" alt=""><img class="m" src="../avatars/makriq.png" alt=""><img class="l" src="../avatars/makriq.png" alt=""></div><div class="glyphs"><img class="glyph" src="../art/mark-makriq.svg" alt=""><img class="glyph on-dark" src="../art/mark-makriq-dark.svg" alt=""></div><div class="caption">makriq - avatar at 24, 24, 48, 112 px; mark on light and dark</div></figure>
+<figure class="marks"><div class="avatars"><img class="s" src="../avatars/makriq-org.png" alt=""><img class="s" src="../avatars/makriq-org.png" alt=""><img class="m" src="../avatars/makriq-org.png" alt=""><img class="l" src="../avatars/makriq-org.png" alt=""></div><div class="glyphs"><img class="glyph" src="../art/mark-makriq-org.svg" alt=""><img class="glyph on-dark" src="../art/mark-makriq-org-dark.svg" alt=""></div><div class="caption">makriq-org - avatar at 24, 24, 48, 112 px; mark on light and dark</div></figure>
+<figure class="marks"><div class="avatars"><img class="s" src="../avatars/makriq-fun.png" alt=""><img class="s" src="../avatars/makriq-fun.png" alt=""><img class="m" src="../avatars/makriq-fun.png" alt=""><img class="l" src="../avatars/makriq-fun.png" alt=""></div><div class="glyphs"><img class="glyph" src="../art/mark-makriq-fun.svg" alt=""><img class="glyph on-dark" src="../art/mark-makriq-fun-dark.svg" alt=""></div><div class="caption">makriq-fun - avatar at 24, 24, 48, 112 px; mark on light and dark</div></figure>
+<figure class="marks"><div class="avatars"><img class="s" src="../avatars/makriq-nix.png" alt=""><img class="s" src="../avatars/makriq-nix.png" alt=""><img class="m" src="../avatars/makriq-nix.png" alt=""><img class="l" src="../avatars/makriq-nix.png" alt=""></div><div class="glyphs"><img class="glyph" src="../art/mark-makriq-nix.svg" alt=""><img class="glyph on-dark" src="../art/mark-makriq-nix-dark.svg" alt=""></div><div class="caption">makriq-nix - avatar at 24, 24, 48, 112 px; mark on light and dark</div></figure>
+</body>
+</html>

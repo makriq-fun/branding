@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" preserveAspectRatio="xMidYMid slice">
+<rect width="512" height="512" fill="#0A1622"/>
+<g id="avatar">
+<g transform="translate(43.52 43.52) scale(6.6400)">
+<polygon points="32,32 54.95,45.25 32,58.5" fill="#9FBCC9" fill-opacity="1"/>
+<polygon points="32,32 32,58.5 9.05,45.25" fill="#617FAE" fill-opacity="1"/>
+<polygon points="32,32 9.05,45.25 9.05,18.75" fill="#9FBCC9" fill-opacity="1"/>
+<polygon points="32,32 9.05,18.75 32,5.5" fill="#EEF5F7" fill-opacity="1"/>
+<polygon points="32,32 32,5.5 54.95,18.75" fill="#9FBCC9" fill-opacity="1"/>
+<polygon points="32,32 54.95,18.75 54.95,45.25" fill="#EEF5F7" fill-opacity="1"/>
+</g>
+</g>
+</svg>

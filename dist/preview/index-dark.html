@@ -30,9 +30,15 @@
   .row { display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
   .caption { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-top: 8px; }
   .marks { display: flex; gap: 18px; align-items: center; }
-  .marks img.s { width: 32px; height: 32px; }
-  .marks img.m { width: 48px; height: 48px; }
-  .marks img.l { width: 120px; height: 120px; }
+  .marks { display: flex; gap: 24px; align-items: flex-end; }
+  .avatars { display: flex; gap: 14px; align-items: flex-end; }
+  .avatars img.s { width: 32px; height: 32px; border-radius: 50%; }
+  .avatars img.s:first-child { width: 24px; height: 24px; }
+  .avatars img.m { width: 48px; height: 48px; border-radius: 50%; }
+  .avatars img.l { width: 112px; height: 112px; border-radius: 50%; }
+  .glyphs { display: flex; gap: 14px; align-items: center; }
+  .glyphs img { width: 48px; height: 48px; }
+  .glyphs img.on-dark { background: #0A1622; border-radius: 6px; }
 </style>
 </head>
 <body>

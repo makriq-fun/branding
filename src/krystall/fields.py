@@ -68,13 +68,13 @@ def strata_plate(profile: Profile, theme: Theme, width: float, height: float) ->
     )
 
     def edge(x: float) -> float:
-        return 132 + 6 * math.sin(x / 410) - 18 * (x / width)
+        return 92 + 7 * math.sin(x / 410) - 16 * (x / width)
 
     cut: list[Point] = [(x, edge(x)) for x in range(0, int(width) + 1, 10)]
     doc.group("ground").poly([(0, height), *cut, (width, height)], theme.mass, 1.0)
 
     rng = Rng(profile.seed, 101)
-    reach = height - 128.0
+    reach = height - 88.0
     depths: list[float] = []
     depth = 3.0
     while depth < reach - 1:
@@ -107,9 +107,6 @@ def strata_plate(profile: Profile, theme: Theme, width: float, height: float) ->
             profile.accent if index == 0 else theme.ramp.glacier,
             0.95 if index == 0 else 0.8,
         )
-
-    x = 296.0
-    doc.group("sounding").line((x, 26), (x, edge(x) - 9), theme.line, HAIRLINE, 0.4)
 
     return doc.render()
 
@@ -362,3 +359,39 @@ def render_plate(profile: Profile, theme: Theme, config: Config) -> str:
     width = float(config.meta.get("plate_width", 1200))
     height = float(config.meta.get("plate_height", 320))
     return PLATES[profile.plate](profile, theme, width, height)
+def specimen_svg(config, theme, width: float = 1200.0, height: float = 260.0) -> str:
+    """A cover sheet: the four marks in a row, one rule between each.
+
+    This is the plate for the design-system repository itself: no text, no
+    banner, just the four marks at the size they are drawn, on the field.
+    """
+    from .marks import CUTS
+
+    doc = Doc(width, height, background=theme.field)
+    doc.group("sheet")
+    column = width / 4
+    rule = doc.group("rules")
+    for index in range(1, 4):
+        x = column * index
+        rule.line((x, height * 0.18), (x, height * 0.82), theme.line, HAIRLINE, 0.28)
+
+    marks = doc.group("marks")
+    size = min(column, height) * 0.46
+    for index, profile in enumerate(config.profiles):
+        cx = column * (index + 0.5)
+        cy = height * 0.5
+        marks.raw(
+            f'<g transform="translate({cx - size / 2:.2f} {cy - size / 2:.2f}) '
+            f'scale({size / 64:.4f})">'
+        )
+        CUTS[profile.mark](
+            marks,
+            strong=theme.ink,
+            mid=theme.mid,
+            soft=theme.ramp.glacier,
+            accent=profile.accent,
+            seed=profile.seed,
+        )
+        marks.raw("</g>")
+    return doc.render()
+
